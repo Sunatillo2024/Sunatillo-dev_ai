@@ -30,6 +30,26 @@ export const messages = {
     myRole: "MENING VAZIFAM",
     result: "NATIJA",
     readCase: "Loyiha tafsilotlari",
+    servicesKicker: "Xizmatlar",
+    servicesTitle: "Men nima<br>qilaman.",
+    servicesIntro: "Backend, API va botlar — g'oyadan ishlab chiqarishgacha bo'lgan to'liq tsikl.",
+    services: [
+      { title: "Backend va API", detail: "Django va DRF asosida REST API: autentifikatsiya, rollar va ma'lumotlar bazasi sxemasi." },
+      { title: "Telegram botlar", detail: "Aiogram va webhook'lar asosida botlar: to'lovlar, moderatsiya, obuna va bildirishnomalar." },
+      { title: "Full-stack interfeys", detail: "Backend'ni Angular yoki oddiy HTML/JS interfeyslari bilan bog'lash." },
+      { title: "Avtomatlashtirish", detail: "Celery, Redis va tashqi API'lar bilan fon vazifalari va integratsiyalar." }
+    ],
+    processKicker: "Jarayon",
+    processTitle: "G'oyadan<br>ishlab chiqarishgacha.",
+    processIntro: "Har bir loyiha bir xil tartibda ketadi: avval muammo, keyin ma'lumotlar, keyin kod.",
+    process: [
+      { title: "Muammoni aniqlash", detail: "Foydalanuvchi, vazifa va chegaralarni yozib olaman." },
+      { title: "Ma'lumotlar modeli", detail: "Jadvallar, bog'lanishlar va cheklovlarni loyihalayman." },
+      { title: "Arxitektura", detail: "Modullar, API kontraktlari va ruxsatlarni belgilayman." },
+      { title: "Backend va API", detail: "Django, DRF, vazifalar navbati va testlar bilan kod yozaman." },
+      { title: "Test va xavfsizlik", detail: "Ruxsatlar, konkurentlik va chegara holatlarini tekshiraman." },
+      { title: "Deploy va topshirish", detail: "Docker, Nginx va README bilan ishlab chiqarishga chiqaraman." }
+    ],
     aboutKicker: "Men haqimda",
     aboutTitle: "Mahsulot nuqtayi nazaridan<br>yondashuv bilan muhandislik.",
     about: [
@@ -93,7 +113,7 @@ export const messages = {
     capabilities: "Imkoniyatlar",
     systemDoes: "Tizim nimalar qila oladi",
     productLogic: "Mahsulot mantiqi, aniq ko'rinishda.",
-    decisions: "Muhandislik qarorlari",
+    decisions: "Muhendislik qarorlari",
     whyBuilt: "Nega aynan shunday qurilgan",
     tradeoffs: "Backend tuzilishiga ta'sir qilgan murosalar.",
     evidence: "Mahsulot namunalari",
@@ -119,10 +139,75 @@ export const messages = {
       "document-template-manager": ["Hujjatlarni avtomatlashtirish · Veb", "Backend yo'naltirilgan dasturchi", "Qayta ishlatiladigan Word shablonlaridan tayyor hujjatlar yaratadigan veb-ilova.", "Foydalanuvchilar DOCX shablonlarini yuklaydi, o'zgaruvchilarni ajratib oladi, shaklni to'ldiradi va tayyor hujjatni yuklab oladi.", "Shablondagi o'zgaruvchilarni topish va ularni hujjat yaratish jarayonini buzmasdan shakl maydonlariga bog'lash zarur.", "Veb-ilova orqali hujjatlarni qayta ishlash va shakllar asosidagi avtomatlashtirishni namoyish etadi."],
       "doctolib-api": ["Sog'liqni saqlash · FastAPI", "Backend dasturchi", "Tibbiy foydalanuvchilar, shifokor mutaxassisliklari va qabul jarayonlari uchun FastAPI backend.", "Bemorlar, shifokorlar va administratorlar uchun autentifikatsiya hamda rollarga mos API asosini taqdim etadi.", "Tibbiy ilovalarga aniq foydalanuvchi rollari, xavfsiz autentifikatsiya, sxema migratsiyalari va ishonchli ma'lumotlarga kirish zarur.", "Autentifikatsiya, ma'lumotlar modeli va rollarga asoslangan kirishni namoyish etuvchi tibbiy API asosi."],
       "fitness-planner-bot": ["Telegram · Fitness", "Bot dasturchi", "Mashg'ulot rejalari, mashq namunalari va natijalarni kuzatish uchun Telegram fitness yordamchisi.", "Foydalanuvchilar ma'lumotlarini kiritadi, reja tanlaydi, mashq namunalarini ko'radi va mashg'ulot tarixini kuzatadi.", "Chat interfeysi foydalanuvchini bir necha bosqichli mashg'ulot davomida yo'naltirib, natijalarni saqlashi kerak.", "Suhbat holatlarini boshqarish va ma'lumotlar bazasida natijalarni saqlashni namoyish etadi."],
-      "foodset-bot": ["Ovqat buyurtmasi · Telegram", "Bot dasturchi", "Ovqat buyurtma qilish jarayonlari uchun asinxron Telegram bot.", "Mijozlarga Telegram orqali ovqat buyurtma xizmati bilan ishlash imkonini beradi.", "Chat orqali buyurtma berish bosqichlari aniq va foydalanuvchi hamda buyurtma ma'lumotlari ishonchli qayta ishlanishi kerak.", "Buyurtma berish uchun asinxron Telegram bot yaratish tajribasini namoyish etadi."],
+      "foodset-bot": ["Ovqat buyurtmasi · Telegram", "Bot dasturchi", "Ovqat buyurtma qilish jarayonlari uchun asinxron Telegram bot.", "Mijozlarga Telegram orqali ovqat buyurtma xizmati bilan ishlash imkonini beradi.", "Chat orqali buyurtma berish bosqichlari aniq va foydalanuvchi hamda buyurtma ma'lumotleri ishonchli qayta ishlanishi kerak.", "Buyurtma berish uchun asinxron Telegram bot yaratish tajribasini namoyish etadi."],
       "news-subscriptions": ["Kontent platformasi · To'lovlar", "Backend yo'naltirilgan full-stack dasturchi", "Maqolalar, izohlar, premium obunalar va to'lov integratsiyasiga ega nashriyot platformasi.", "O'quvchilar maqolalarni ko'radi va qidiradi, mualliflar esa kontent hamda obuna imkoniyatlarini boshqaradi.", "Nashr, ruxsatlar, premium imkoniyatlar va to'lov hodisalari backend hamda frontend jarayonlarida muvofiq ishlashi kerak.", "Obuna va to'lov jarayonlariga ega ko'p komponentli kontent platformasini namoyish etadi."],
       "movie-api": ["Media · REST API", "Backend dasturchi", "Film kontenti va media kataloglarini boshqarishga mo'ljallangan backend API.", "API film ma'lumotlari va tegishli katalog imkoniyatlarini boshqarish uchun backend asosini taqdim etadi.", "Media katalogi ma'lumotlarini tartibli boshqarish va klientlar uchun barqaror API orqali taqdim etish zarur.", "Media-kontent ilovalari uchun backend API tuzilmasini namoyish etadi."]
-    }
+    },
+    /* ===== NEW PREMIUM DESIGN SECTIONS ===== */
+    navNew: {
+      home: "Bosh sahifa",
+      services: "Xizmatlar",
+      about: "Men haqimda",
+      skills: "Texnologiyalar",
+      portfolio: "Loyihalar",
+      contact: "Bog'lanish",
+      hireMe: "Buyurtma berish",
+    },
+    heroNew: {
+      hello: "HELLO, I'M",
+      title: "Python Backend Developer",
+      description: "Scalable backend tizimlari, REST API, avtomatizatsiya vositalari va zamonaviy biznes ilovalarni yaratan Python backend dasturchiman.",
+      based: "Qirg'izistonda yashayman",
+      hireMe: "Buyurtma berish",
+      github: "GitHub",
+      email: "Email",
+      instagram: "Instagram",
+      telegram: "Telegram",
+    },
+    aboutNew: {
+      title: "Men haqimda",
+      lead: "Python backend dasturchi, Qirg'iziston.",
+      p1: "Backend tizimlari, REST API va biznes ilovalarini yaratish bilan shug‘llanaman.",
+      p2: "Asosiy texnologiyalarim: Python, Django, Django REST Framework, FastAPI, PostgreSQL, SQLAlchemy, Alembic, Redis, Celery, Docker va Aiogram 3.",
+      p3: "Mahsulotga yo‘nalishli yechimlarni yaratish, ma'lumotlar bazalarini loyihalash va ishlar avtomatlashtirishga qiziqaman.",
+    },
+    skillsNew: {
+      title: "Texnologiyalar",
+      backend: "Backend",
+      database: "Ma'lumotlar bazasi",
+      infrastructure: "Infrastruktura",
+      tools: "Vositalar",
+    },
+    servicesNew: {
+      title: "Xizmatlar",
+      intro: "Backend, API, botlar va biznes avtomatlashtirish — ishning boshidan amalga oshirishgacha.",
+      items: [
+        { title: "Backend development", detail: "Python, Django va FastAPI asosida backend tizimlarini yaratish." },
+        { title: "REST API development", detail: "Xavfsuz, tuzilmalarli va qayta ishlatiladigan API development." },
+        { title: "Database architecture", detail: "PostgreSQL ma'lumotlar bazasi dizayni, ORM integratsiyasi va so'rovlarni optimallashtirish." },
+        { title: "Telegram bot development", detail: "Avtomatlashtirish va biznes botlari Aiogram 3 yordamida." },
+        { title: "Business automation", detail: "CRM, POS, ichki boshqaruv tizimlari va ish jarayonlarini avtomatlashtirish." },
+        { title: "Deployment & integration", detail: "Docker bilan joylashtirish, Linux VPS sozlamasi va xizmat integratsiyasi." }
+      ],
+    },
+    portfolioNew: {
+      title: "Tanlangan loyihalar",
+      view: "Loyiha tafsilotlari",
+      github: "Manba kodi",
+    },
+    contactNew: {
+      title: "Birgalikda nimaqadur quramiz?",
+      description: "Ish quyidingizmi yoki Python backend dasturchi kerakmi? Men sizga qanday yordam bera olamanini bahshamiz.",
+      email: "Email",
+      github: "GitHub",
+      location: "Manzil",
+      hireMe: "Buyurtma berish",
+      writeMe: "Xat yozish",
+    },
+    footerNew: {
+      title: "SUNATILLO",
+      role: "Python Backend Developer",
+    },
   },
   ru: {
     language: "Язык",
@@ -155,6 +240,26 @@ export const messages = {
     myRole: "МОЯ РОЛЬ",
     result: "РЕЗУЛЬТАТ",
     readCase: "Подробнее о проекте",
+    servicesKicker: "Услуги",
+    servicesTitle: "Что я<br>делаю.",
+    servicesIntro: "Бэкенд, API и боты — полный цикл от идеи до продакшена.",
+    services: [
+      { title: "Бэкенд и API", detail: "REST API на Django и DRF: аутентификация, роли и схема базы данных." },
+      { title: "Telegram-боты", detail: "Боты на aiogram и вебхуках: платежи, модерация, подписки и уведомления." },
+      { title: "Full-stack интерфейс", detail: "Связка бэкенда с интерфейсами на Angular или простом HTML/JS." },
+      { title: "Автоматизация", detail: "Фоновые задачи и интеграции на Celery, Redis и внешних API." }
+    ],
+    processKicker: "Процесс",
+    processTitle: "От идеи<br>до продакшена.",
+    processIntro: "Каждый проект идёт в одном порядке: сначала задача, затем данные, затем код.",
+    process: [
+      { title: "Понять задачу", detail: "Фиксирую пользователей, задачу и ограничения." },
+      { title: "Модель данных", detail: "Проектирую таблицы, связи и ограничения." },
+      { title: "Архитектура", detail: "Определяю модули, контракты API и права доступа." },
+      { title: "Бэкенд и API", detail: "Пишу код на Django, DRF с очередями задач и тестами." },
+      { title: "Тесты и безопасность", detail: "Проверяю доступ, конкурентность и граничные случаи." },
+      { title: "Деплой и передача", detail: "Вывожу в прод с Docker, Nginx и README." }
+    ],
     aboutKicker: "Обо мне",
     aboutTitle: "Разработка с фокусом<br>на продукт.",
     about: [
@@ -247,7 +352,72 @@ export const messages = {
       "foodset-bot": ["Заказ еды · Telegram", "Разработчик бота", "Асинхронный Telegram-бот для сценариев заказа еды.", "Предоставляет клиентам чат-интерфейс для взаимодействия с сервисом заказа еды.", "При заказе через чат нужны понятные шаги и надёжная обработка данных пользователей и заказов.", "Демонстрирует разработку асинхронного Telegram-бота для сценария оформления заказа."],
       "news-subscriptions": ["Контент-платформа · Платежи", "Backend-ориентированный full-stack разработчик", "Платформа публикаций со статьями, комментариями, премиум-подписками и интеграцией платежей.", "Читатели просматривают и ищут статьи, а авторы управляют контентом и функциями подписки.", "Публикации, права доступа, премиум-функции и платёжные события должны согласованно работать на backend и frontend.", "Демонстрирует многокомпонентную контент-платформу с подписками и платежами."],
       "movie-api": ["Медиа · REST API", "Backend-разработчик", "Backend API для управления кинематографическим контентом и медиакаталогами.", "API предоставляет основу для управления данными о фильмах и связанными возможностями каталога.", "Данные медиакаталога нужно структурировать и предоставлять клиентам через стабильный API.", "Демонстрирует структуру backend API для приложений с медиаконтентом."]
-    }
+    },
+    /* ===== NEW PREMIUM DESIGN SECTIONS ===== */
+    navNew: {
+      home: "Главная",
+      services: "Услуги",
+      about: "Обо мне",
+      skills: "Навыки",
+      portfolio: "Проекты",
+      contact: "Контакты",
+      hireMe: "Заказать разработку",
+    },
+    heroNew: {
+      hello: "HELLO, I'M",
+      title: "Python Backend Developer",
+      description: "Разрабатываю масштабируемые бэкенд-системы, REST API, инструменты автоматизации и современные бизнес-приложения на базе Python и его экосистемы.",
+      based: "В Кыргызстане",
+      hireMe: "Заказать разработку",
+      github: "GitHub",
+      email: "Email",
+      instagram: "Instagram",
+      telegram: "Telegram",
+    },
+    aboutNew: {
+      title: "Обо мне",
+      lead: "Python backend-разработчик, Кыргызстан.",
+      p1: "Занимаюсь разработкой бэкенд-систем, REST API и бизнес-приложений.",
+      p2: "Основной стек: Python, Django, Django REST Framework, FastAPI, PostgreSQL, SQLAlchemy, Alembic, Redis, Celery, Docker, Aiogram 3.",
+      p3: "Интересуюсь созданием продуктовых решений, проектированием баз данных и автоматизацией бизнес-процессов.",
+    },
+    skillsNew: {
+      title: "Технологии",
+      backend: "Бэкенд",
+      database: "Базы данных",
+      infrastructure: "Инфраструктура",
+      tools: "Инструменты",
+    },
+    servicesNew: {
+      title: "Услуги",
+      intro: "Бэкенд, API, боты и автоматизация бизнес-процессов — от идеи до внедрения.",
+      items: [
+        { title: "Разработка бэкенда", detail: "Создание бэкенд-систем на Python, Django и FastAPI." },
+        { title: "Разработка REST API", detail: "Безопасная, структурированная и удобная в поддержке разработка API." },
+        { title: "Архитектура баз данных", detail: "Проектирование PostgreSQL, интеграция ORM и оптимизация запросов." },
+        { title: "Разработка Telegram-ботов", detail: "Автоматизация и бизнес-боты на Aiogram 3." },
+        { title: "Автоматизация бизнеса", detail: "CRM, POS, внутренние системы управления и автоматизация рабочих процессов." },
+        { title: "Внедрение и интеграция", detail: "Внедрение на Docker, настройка Linux VPS и интеграция сервисов." }
+      ],
+    },
+    portfolioNew: {
+      title: "Избранные проекты",
+      view: "Подробнее о проекте",
+      github: "Исходный код",
+    },
+    contactNew: {
+      title: "Давай создадим что-то вместе.",
+      description: "Есть проект или нужен Python backend-разработчик? Обсудим, как я могу помочь.",
+      email: "Email",
+      github: "GitHub",
+      location: "Местоположение",
+      hireMe: "Заказать разработку",
+      writeMe: "Написать письмо",
+    },
+    footerNew: {
+      title: "SUNATILLO",
+      role: "Python Backend Developer",
+    },
   },
   en: {
     language: "Language",
@@ -280,6 +450,26 @@ export const messages = {
     myRole: "MY ROLE",
     result: "RESULT",
     readCase: "Read case study",
+    servicesKicker: "Services",
+    servicesTitle: "What I<br>do.",
+    servicesIntro: "Backends, APIs and bots — the full cycle from idea to production.",
+    services: [
+      { title: "Backend & API", detail: "REST APIs on Django and DRF: authentication, roles and database schema." },
+      { title: "Telegram bots", detail: "Bots on aiogram and webhooks: payments, moderation, subscriptions and notifications." },
+      { title: "Full-stack interface", detail: "Wiring backends to interfaces built with Angular or plain HTML/JS." },
+      { title: "Automation", detail: "Background jobs and integrations with Celery, Redis and external APIs." }
+    ],
+    processKicker: "Process",
+    processTitle: "From idea<br>to production.",
+    processIntro: "Every project follows the same order: the problem first, then the data, then the code.",
+    process: [
+      { title: "Understand the problem", detail: "I write down the users, the job and the constraints." },
+      { title: "Data model", detail: "I design tables, relations and constraints." },
+      { title: "Architecture", detail: "I define modules, API contracts and access rules." },
+      { title: "Backend & API", detail: "I write Django and DRF code with task queues and tests." },
+      { title: "Test & secure", detail: "I check access, concurrency and edge cases." },
+      { title: "Deploy & handoff", detail: "I ship with Docker, Nginx and a README." }
+    ],
     aboutKicker: "About",
     aboutTitle: "Engineering with a<br>product mindset.",
     about: [
@@ -372,6 +562,71 @@ export const messages = {
       "foodset-bot": ["Food Ordering · Telegram", "Bot developer", "An asynchronous Telegram bot for food-ordering workflows.", "Provides a chat-based interface for customers to interact with a food-ordering service.", "Ordering through chat requires clear interaction steps and reliable handling of user and order data.", "Demonstrates asynchronous Telegram bot development for an ordering use case."],
       "news-subscriptions": ["Content Platform · Payments", "Backend-focused full-stack developer", "A publishing platform with article management, comments, premium subscriptions and payment integration.", "Readers browse and search posts while authors manage content and access subscription-related features.", "Publishing, user permissions, premium features and payment events need coordinated backend and frontend workflows.", "Demonstrates a multi-component content platform with subscription and payment workflows."],
       "movie-api": ["Media · REST API", "Backend developer", "A movie-catalog REST API with authentication, search, viewing history and user-focused features.", "Provides endpoints for managing movie and series records, browsing genres, searching content and recording viewing history.", "A media API needs well-defined permissions, flexible filtering and predictable access to user-specific records.", "Demonstrates REST API design, authentication and user-specific media data management."]
-    }
+    },
+    /* ===== NEW PREMIUM DESIGN SECTIONS ===== */
+    navNew: {
+      home: "Home",
+      services: "Services",
+      about: "About Me",
+      skills: "Skills",
+      portfolio: "Portfolio",
+      contact: "Contact",
+      hireMe: "Hire Me",
+    },
+    heroNew: {
+      hello: "HELLO, I'M",
+      title: "Python Backend Developer",
+      description: "I build scalable backend systems, REST APIs, automation tools, and modern business applications using Python and its ecosystem.",
+      based: "Based in Kyrgyzstan",
+      hireMe: "Hire Me",
+      github: "GitHub",
+      email: "Email",
+      instagram: "Instagram",
+      telegram: "Telegram",
+    },
+    aboutNew: {
+      title: "About Me",
+      lead: "Python Backend Developer · Kyrgyzstan",
+      p1: "I build backend systems, REST APIs, and business applications.",
+      p2: "My stack: Python, Django, Django REST Framework, FastAPI, PostgreSQL, SQLAlchemy, Alembic, Redis, Celery, Docker, and Aiogram 3.",
+      p3: "Focused on product-minded solutions, database design, and business automation.",
+    },
+    skillsNew: {
+      title: "Technical Skills",
+      backend: "Backend",
+      database: "Database",
+      infrastructure: "Infrastructure",
+      tools: "Tools",
+    },
+    servicesNew: {
+      title: "Services",
+      intro: "Backends, APIs, bots, and business automation — from idea to production.",
+      items: [
+        { title: "Backend Development", detail: "Backend systems with Python, Django, and FastAPI." },
+        { title: "REST API Development", detail: "Secure, structured, and maintainable API development." },
+        { title: "Database Architecture", detail: "PostgreSQL design, ORM integration, and query optimization." },
+        { title: "Telegram Bot Development", detail: "Automation and business bots with Aiogram 3." },
+        { title: "Business Automation", detail: "CRM, POS, internal management systems, and workflow automation." },
+        { title: "Deployment & Integration", detail: "Docker deployment, Linux VPS configuration, and service integration." }
+      ],
+    },
+    portfolioNew: {
+      title: "Selected work",
+      view: "Read case study",
+      github: "Source code",
+    },
+    contactNew: {
+      title: "Let's Build Something Together.",
+      description: "Have a project in mind or need a Python backend developer? Let's discuss how I can help.",
+      email: "Email",
+      github: "GitHub",
+      location: "Location",
+      hireMe: "Hire Me",
+      writeMe: "Write me",
+    },
+    footerNew: {
+      title: "SUNATILLO",
+      role: "Python Backend Developer",
+    },
   }
 };
