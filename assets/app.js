@@ -189,6 +189,7 @@ function homePage() {
           <p class="eyebrow" id="hero-heading">${n.hello}</p>
           <h1 class="hero-name">${profile.name}</h1>
           <p class="hero-title">${profile.title}</p>
+          <span class="ai-badge"><span class="text-gradient">AI-Powered</span> Backend</span>
           <p class="hero-lead">${n.description}</p>
           <div class="hero-meta">
             <span class="meta-dot"></span>
